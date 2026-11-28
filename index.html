@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Buenzer · Ganate una docena</title>
+<meta name="description" content="Huevos de codorniz Buenzer. Cada maple trae una tarjeta coleccionable: juntá las 8 y ganate una docena. Consultas por WhatsApp al 092 427 516.">
+<meta name="theme-color" content="#FAF2E9">
+<meta property="og:title" content="Buenzer · Ganate una docena">
+<meta property="og:description" content="Huevos de codorniz con tarjeta coleccionable en cada maple. Juntá las 8 y ganate una docena.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="media/logo.png">
+<link rel="apple-touch-icon" href="media/logo.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&family=Archivo:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: crema de tarjeta coleccionable · héroe con abanico de tarjetas · pasos · grilla de 8 · videos verticales · franja de consulta */
+:root{
+  --cream:#FAF2E9; --paper:#FFFBF6; --brown:#4A2B17; --brown-2:#6B4428;
+  --caramel:#B98A5E; --tan:#D9BFA0; --gold:#D9A21E; --gold-2:#F1C447; --blue:#8FB0CC;
+  --wpp:#1F9D55;
+  --f-display:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --f-sans:"Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--cream);color:var(--brown);font-family:var(--f-sans);font-size:16px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--cream)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+
+/* Header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--cream) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--tan) 60%,transparent)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:52px;height:52px;display:block}
+.brand span{font-family:var(--f-sans);font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--brown-2)}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a.lnk{font-size:14px;font-weight:500;text-decoration:none;color:var(--brown-2)}
+.nav a.lnk:hover{color:var(--brown)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 24px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:var(--f-sans);transition:transform .2s ease, box-shadow .2s ease, background .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-wpp{background:var(--wpp);color:#fff;box-shadow:0 8px 22px -8px rgba(31,157,85,.7)}
+.btn-wpp:hover{transform:translateY(-2px);box-shadow:0 12px 26px -8px rgba(31,157,85,.8)}
+.btn-ghost{background:transparent;color:var(--brown);box-shadow:inset 0 0 0 1.5px var(--caramel)}
+.btn-ghost:hover{background:var(--paper)}
+.btn-sm{padding:10px 16px;font-size:14px}
+.btn small{font-weight:500;opacity:.85;font-size:13px}
+
+/* Hero */
+.hero{padding-block:56px 72px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--caramel);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:1.5px;background:var(--caramel)}
+h1{font-family:var(--f-display);font-style:italic;font-weight:700;line-height:.86;margin:18px 0 22px;font-size:clamp(64px,10vw,132px);letter-spacing:-.01em;text-wrap:balance}
+h1 .l1{display:block;color:var(--brown)}
+h1 .l2{display:block;background:linear-gradient(100deg,#B8800F 0%,var(--gold-2) 45%,#B8800F 70%,var(--gold) 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.lead{font-family:var(--f-display);font-style:italic;font-weight:500;font-size:clamp(22px,2.4vw,28px);line-height:1.3;color:var(--brown-2);max-width:30ch;margin:0 0 30px}
+.lead b{font-weight:700;color:var(--brown)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+
+.fan{position:relative;height:460px;max-width:100%}
+.fan .card{position:absolute;width:250px;left:50%;top:50%;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.fan .c1{transform:translate(-50%,-50%) translate(-118px,26px) rotate(-14deg)}
+.fan .c2{transform:translate(-50%,-50%) translate(118px,26px) rotate(14deg)}
+.fan .c3{transform:translate(-50%,-50%) translate(0,-8px) rotate(0deg);z-index:2;animation:bob 4.5s ease-in-out infinite}
+.fan:hover .c1{transform:translate(-50%,-50%) translate(-150px,30px) rotate(-18deg)}
+.fan:hover .c2{transform:translate(-50%,-50%) translate(150px,30px) rotate(18deg)}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) translate(0,-8px)}50%{transform:translate(-50%,-50%) translate(0,-20px)}}
+
+/* Card */
+.card{aspect-ratio:5/6.5;background:var(--paper);border-radius:18px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -18px rgba(74,43,23,.45),0 2px 6px rgba(74,43,23,.08);position:relative;max-width:100%}
+.card .face{position:absolute;inset:0;border-radius:inherit;padding:16px 16px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.card .face::before{content:"";position:absolute;inset:8px;border:1.5px solid var(--tan);border-radius:12px;pointer-events:none}
+.av{position:relative;width:74%;aspect-ratio:1;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px var(--ring),0 0 0 5px var(--paper),0 0 0 6.5px var(--ring);margin-top:10px;overflow:hidden}
+.av svg{width:100%;height:100%;display:block}
+.badge{position:absolute;right:16%;top:0;width:38px;height:38px;border-radius:50%;background:var(--brown);color:#fff;font:700 12px/38px var(--f-sans);text-align:center;box-shadow:0 0 0 3px var(--paper)}
+.card .name{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:25px;line-height:1.05;margin:14px 0 2px;color:var(--brown)}
+.card .tag{font-family:var(--f-display);font-style:italic;font-size:16px;line-height:1.2;color:var(--brown-2);margin:0;min-height:2.4em;padding:0 6px}
+.card .foot{margin-top:auto;display:flex;align-items:center;gap:8px;width:100%;justify-content:center;padding-top:6px}
+.card .foot img{width:26px;height:26px}
+.card .foot div{text-align:left;font:800 9.5px/1.25 var(--f-sans);letter-spacing:.04em;color:var(--brown)}
+.card .foot div span{display:block;color:var(--caramel);font-size:11px}
+.card .back{transform:rotateY(180deg);justify-content:center;gap:10px;background:radial-gradient(circle at 50% 35%,#FFF7EA,var(--paper) 70%)}
+.card .back img{width:46%;}
+.card .back .egg{width:52%;aspect-ratio:3/4;border-radius:50% 50% 48% 48% / 60% 60% 40% 40%;border:2px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#fff}
+.card .back .egg em{font-family:var(--f-display);font-size:18px;color:var(--brown-2)}
+.card .back .egg strong{font-size:13px}
+.card .back p{margin:0;font:700 11px/1.4 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--caramel)}
+.card.gold{background:linear-gradient(160deg,#FFF6DA,var(--paper) 40%)}
+.card.gold .face::before{border:3px solid var(--gold)}
+.ribbon{position:absolute;top:-12px;right:-10px;z-index:3;background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#fff;font:800 12px/1 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;padding:9px 14px;border-radius:8px;transform:rotate(8deg);box-shadow:0 6px 14px -6px rgba(140,95,0,.7);text-shadow:0 1px 0 rgba(120,80,0,.35)}
+
+/* Sections */
+section{padding-block:80px}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:40px}
+h2{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(40px,5.4vw,64px);line-height:1;margin:6px 0 0;text-wrap:balance}
+.sub{font-family:var(--f-display);font-style:italic;font-size:clamp(20px,2.2vw,26px);color:var(--caramel);margin:4px 0 0}
+
+/* Steps */
+.how{background:var(--paper);border-block:1px solid color-mix(in srgb,var(--tan) 55%,transparent)}
+.how .wrap{display:grid;grid-template-columns:1.3fr .9fr;gap:56px;align-items:center}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.steps li{display:grid;grid-template-columns:72px 1fr;gap:20px;align-items:center}
+.steps .n{width:72px;height:72px;border-radius:50%;background:var(--brown);color:#FFF3E2;font:700 36px/72px var(--f-display);text-align:center}
+.steps p{margin:0;font-family:var(--f-display);font-style:italic;font-size:clamp(22px,2.4vw,29px);line-height:1.22;color:var(--brown-2)}
+.steps p b{color:var(--brown);font-weight:700}
+.phone{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:9/16;max-height:620px;margin-inline:auto;width:100%;max-width:340px;background:#2a1a10;box-shadow:0 30px 60px -28px rgba(74,43,23,.6),0 0 0 8px var(--paper),0 0 0 9.5px var(--tan)}
+.phone video,.vid video{width:100%;height:100%;object-fit:cover;display:block}
+.chip{position:absolute;left:14px;bottom:14px;background:rgba(255,251,246,.92);color:var(--brown);font:700 12px/1 var(--f-sans);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:999px}
+
+/* Collection */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}
+.flip{perspective:1200px;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;color:inherit;font:inherit;position:relative;display:block;width:100%}
+.flip .card{transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.flip:hover .card{box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 26px 50px -20px rgba(74,43,23,.55)}
+.flip.on .card{transform:rotateY(180deg)}
+.hint{margin-top:22px;font-size:14px;color:var(--brown-2);opacity:.8}
+
+/* Draw */
+.draw{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;background:linear-gradient(135deg,#F3E2CC,#F9EEDF);border-radius:28px;padding:36px clamp(20px,4vw,48px);border:1px solid var(--tan)}
+.draw h3{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(30px,3.6vw,44px);line-height:1.05;margin:0 0 8px}
+.draw p{margin:0 0 20px;color:var(--brown-2);max-width:46ch}
+.slot{width:200px;max-width:100%;perspective:1000px}
+.slot .card{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.slot.spin .card{animation:shuffle .9s ease-in-out}
+@keyframes shuffle{0%{transform:rotateY(0)}50%{transform:rotateY(90deg) scale(.95)}100%{transform:rotateY(0)}}
+.btn-brown{background:var(--brown);color:#FFF3E2}
+.btn-brown:hover{transform:translateY(-2px);background:#5a361d}
+.result{min-height:1.5em;font-weight:700;color:var(--brown);margin-top:14px}
+.result.win{color:#A97700}
+.fine{font-size:12px;color:var(--brown-2);opacity:.7;margin-top:6px}
+
+/* Videos */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.vid{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#2a1a10;box-shadow:0 20px 40px -24px rgba(74,43,23,.6)}
+.vid:nth-child(3n+2){transform:translateY(36px)}
+.vid figcaption{position:absolute;inset:auto 0 0 0;padding:44px 18px 18px;background:linear-gradient(transparent,rgba(40,22,10,.82));color:#FFF6EA}
+.vid figcaption b{display:block;font-family:var(--f-display);font-style:italic;font-weight:700;font-size:26px;line-height:1.05}
+.vid figcaption span{font-size:13px;opacity:.85}
+.vid{margin:0}
+.vids-sec{padding-bottom:120px}
+
+/* CTA band */
+.band{background:var(--brown);color:#FFF3E2;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:540px;border-radius:50% 50% 48% 48% / 60% 60% 40% 40%;border:2px solid rgba(217,191,160,.25);transform:rotate(18deg)}
+.band .wrap{display:grid;grid-template-columns:1.2fr auto;gap:32px;align-items:center;position:relative;z-index:1}
+.band h2{color:#FFF3E2}
+.band .sub{color:var(--tan)}
+.band .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.band .facts span{border:1px solid rgba(217,191,160,.45);border-radius:999px;padding:8px 14px;font-size:14px;color:#F3E2CC}
+
+footer{padding-block:44px 110px;text-align:center}
+footer img{width:84px;margin:0 auto 12px;display:block}
+footer .k{font:800 15px/1.3 var(--f-sans);letter-spacing:.08em;margin:0}
+footer .ig{font-family:var(--f-display);font-style:italic;font-size:22px;color:var(--caramel);margin:6px 0 0}
+footer .ig a{text-decoration:none;border-bottom:1px solid currentColor}
+footer .rule{height:1px;background:var(--tan);max-width:900px;margin:0 auto 32px}
+
+/* Floating wpp */
+.float{position:fixed;z-index:70;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:60px;height:60px;border-radius:50%;background:var(--wpp);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(31,157,85,.8);transition:transform .2s}
+.float:hover{transform:scale(1.07)}
+.float svg{width:30px;height:30px}
+.float::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wpp);animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero .wrap,.how .wrap,.band .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fan{height:400px}
+  .nav a.lnk{display:none}
+}
+@media (max-width:640px){
+  .hero{padding-block:32px 40px}
+  .fan{height:330px}
+  .fan .card{width:180px}
+  .fan .c1{transform:translate(-50%,-50%) translate(-82px,20px) rotate(-14deg)}
+  .fan .c2{transform:translate(-50%,-50%) translate(82px,20px) rotate(14deg)}
+  .fan:hover .c1{transform:translate(-50%,-50%) translate(-90px,20px) rotate(-16deg)}
+  .fan:hover .c2{transform:translate(-50%,-50%) translate(90px,20px) rotate(16deg)}
+  .card .name{font-size:20px}
+  .card .tag{font-size:14px}
+  .badge{width:32px;height:32px;line-height:32px;font-size:11px}
+  .grid{gap:20px 14px}
+  .card .face{padding:12px 10px 10px}
+  .card .foot img{display:none}
+  .card .foot div{text-align:center;font-size:8.5px}
+  .card .foot div span{font-size:9.5px}
+  .vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .vid:nth-child(3n+2){transform:none}
+  .vid:nth-child(even){transform:translateY(24px)}
+  .vid figcaption b{font-size:20px}
+  .draw{grid-template-columns:1fr;justify-items:center;text-align:center}
+  .draw p{margin-inline:auto}
+  .steps li{grid-template-columns:56px 1fr;gap:16px}
+  .steps .n{width:56px;height:56px;line-height:56px;font-size:28px}
+  section{padding-block:60px}
+  .brand span{display:none}
+  .ribbon{font-size:10px;padding:7px 10px;right:-6px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Buenzer, inicio">
+      <img src="media/logo.png" alt="Buenzer">
+      <span>Huevos de codorniz</span>
+    </a>
+    <nav class="nav">
+      <a class="lnk" href="#como">Cómo funciona</a>
+      <a class="lnk" href="#coleccion">La colección</a>
+      <a class="lnk" href="#videos">Videos</a>
+      <a class="btn btn-wpp btn-sm wpp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-wpp"/></svg>Consultas</a>
+    </nav>
+  </div>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ico-wpp" viewBox="0 0 32 32"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.2 10 10 5.3 16 5.3S26.8 10 26.8 15.8 22 26.4 16 26.4zm5.9-7.9c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></symbol>
+    <symbol id="quail" viewBox="0 0 120 120">
+      <g stroke="#E08A2E" stroke-width="3" stroke-linecap="round" fill="none"><path d="M52 99v8m-4.5 0h9M68 99v8m-4.5 0h9"/></g>
+      <path d="M60 31c-19 0-31 15-31 36 0 22 13 35 31 35s31-13 31-35c0-21-12-36-31-36z" fill="var(--qb,#B88A5C)" stroke="#5E3B22" stroke-width="2.2"/>
+      <path d="M31.5 70c-6 4-7.5 13-2.5 18.5 3.5-6 6.5-10 7.5-16.5z" fill="var(--qw,#97693F)" stroke="#5E3B22" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M88.5 70c6 4 7.5 13 2.5 18.5-3.5-6-6.5-10-7.5-16.5z" fill="var(--qw,#97693F)" stroke="#5E3B22" stroke-width="1.8" stroke-linejoin="round"/>
+      <ellipse cx="60" cy="83" rx="18.5" ry="16.5" fill="var(--qy,#F7EAD4)"/>
+      <g fill="var(--qs,#5E3B22)" opacity=".72">
+        <ellipse cx="50" cy="41" rx="2.2" ry="1.5" transform="rotate(-20 50 41)"/>
+        <ellipse cx="70" cy="41" rx="2.2" ry="1.5" transform="rotate(20 70 41)"/>
+        <ellipse cx="41" cy="50" rx="2.4" ry="1.6" transform="rotate(-35 41 50)"/>
+        <ellipse cx="79" cy="50" rx="2.4" ry="1.6" transform="rotate(35 79 50)"/>
+        <ellipse cx="36.5" cy="62" rx="2.2" ry="1.5" transform="rotate(-60 36.5 62)"/>
+        <ellipse cx="83.5" cy="62" rx="2.2" ry="1.5" transform="rotate(60 83.5 62)"/>
+        <ellipse cx="39" cy="77" rx="2" ry="1.4"/>
+        <ellipse cx="81" cy="77" rx="2" ry="1.4"/>
+        <ellipse cx="60" cy="38" rx="1.8" ry="1.3"/>
+        <circle cx="54" cy="85" r="1.1"/><circle cx="66" cy="87" r="1.1"/><circle cx="60" cy="92" r="1.1"/><circle cx="62" cy="78" r="1"/>
+      </g>
+      <path d="M60 32c0-6 2.4-11 7.5-14" stroke="#5E3B22" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="69" cy="16.5" rx="3.8" ry="2.6" fill="#5E3B22" transform="rotate(-32 69 16.5)"/>
+      <ellipse cx="43.5" cy="68" rx="4.2" ry="2.6" fill="#F2A39B" opacity=".75"/>
+      <ellipse cx="76.5" cy="68" rx="4.2" ry="2.6" fill="#F2A39B" opacity=".75"/>
+      <path d="M56 65.5l4 6 4-6z" fill="#F2A24C" stroke="#C06F22" stroke-width="1" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="eyes" viewBox="0 0 120 120">
+      <circle cx="49" cy="59" r="4.8" fill="#2B1A10"/><circle cx="71" cy="59" r="4.8" fill="#2B1A10"/>
+      <circle cx="50.7" cy="57.3" r="1.7" fill="#fff"/><circle cx="72.7" cy="57.3" r="1.7" fill="#fff"/>
+    </symbol>
+    <symbol id="eyes-closed" viewBox="0 0 120 120">
+      <path d="M44 59q5 4.5 10 0M66 59q5 4.5 10 0" stroke="#2B1A10" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow">Colección Buenzer · 8 codornices</div>
+        <h1><span class="l1">GANATE</span><span class="l2">UNA DOCENA</span></h1>
+        <p class="lead">Cada maple de huevos de codorniz trae una <b>tarjeta coleccionable</b> sorpresa. Juntá las 8 y la próxima docena va por nuestra cuenta.</p>
+        <div class="cta-row">
+          <a class="btn btn-wpp wpp" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-wpp"/></svg>Consultas <small>092 427 516</small></a>
+          <a class="btn btn-ghost" href="#coleccion">Ver las 8 tarjetas</a>
+        </div>
+      </div>
+      <div class="fan" id="fan" aria-label="Tarjetas de Doña Pintita, Dorado y Luna"></div>
+    </div>
+  </section>
+
+  <section class="how" id="como">
+    <div class="wrap">
+      <div>
+        <div class="sec-head">
+          <div class="eyebrow">Cómo funciona</div>
+          <h2>Cada maple trae una tarjeta</h2>
+          <p class="sub">¿Cuál te va a tocar?</p>
+        </div>
+        <ol class="steps">
+          <li><span class="n">1</span><p>Cada maple de <b>12 huevos de codorniz</b> trae 1 tarjeta sorpresa.</p></li>
+          <li><span class="n">2</span><p>Hay <b>8 codornices distintas</b>. Dorado es la más rara.</p></li>
+          <li><span class="n">3</span><p>¡Juntá las 8 y <b>ganá una docena gratis</b>!</p></li>
+        </ol>
+      </div>
+      <div class="phone">
+        <video src="media/maple.mp4" poster="media/maple.jpg" muted loop playsinline preload="metadata" data-auto></video>
+        <span class="chip">Así llega tu maple</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="coleccion">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">La colección</div>
+        <h2>8 codornices para juntar</h2>
+        <p class="sub">Tocá una tarjeta para darla vuelta.</p>
+      </div>
+      <div class="grid" id="grid"></div>
+
+      <div class="draw">
+        <div class="slot" id="slot"></div>
+        <div>
+          <h3>¿Cuál te va a tocar?</h3>
+          <p>Abrí un maple de prueba y mirá qué codorniz sale. Dorado aparece muy pocas veces.</p>
+          <button class="btn btn-brown" id="drawBtn" type="button">Abrir un maple</button>
+          <div class="result" id="result" aria-live="polite"></div>
+          <div class="fine">Es solo un juego. La tarjeta de verdad viene adentro de tu maple.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how vids-sec" id="videos">
+    <div class="wrap" style="display:block">
+      <div class="sec-head">
+        <div class="eyebrow">Del criadero a tu mesa</div>
+        <h2>Así trabajamos</h2>
+        <p class="sub">Codornices criadas con cuidado, huevos frescos en cada maple.</p>
+      </div>
+      <div class="vids">
+        <figure class="vid"><video src="media/criadero.mp4" poster="media/criadero.jpg" muted loop playsinline preload="metadata" data-auto></video><figcaption><b>Nuestras codornices</b><span>El criadero Buenzer</span></figcaption></figure>
+        <figure class="vid"><video src="media/pichones.mp4" poster="media/pichones.jpg" muted loop playsinline preload="metadata" data-auto></video><figcaption><b>Los pichones</b><span>Bien calentitos desde el primer día</span></figcaption></figure>
+        <figure class="vid"><video src="media/huevos.mp4" poster="media/huevos.jpg" muted loop playsinline preload="metadata" data-auto></video><figcaption><b>Huevos frescos</b><span>Recién juntados</span></figcaption></figure>
+        <figure class="vid"><video src="media/docena.mp4" poster="media/docena.jpg" muted loop playsinline preload="metadata" data-auto></video><figcaption><b>Tu docena</b><span>12 huevos, bien protegidos</span></figcaption></figure>
+        <figure class="vid"><video src="media/maple.mp4" poster="media/maple.jpg" muted loop playsinline preload="metadata" data-auto></video><figcaption><b>Con su tarjeta</b><span>Una sorpresa en cada maple</span></figcaption></figure>
+        <figure class="vid"><video src="media/tarjetas.mp4" poster="media/tarjetas.jpg" muted loop playsinline preload="metadata" data-auto></video><figcaption><b>La colección</b><span>¿Ya tenés las 8?</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div>
+        <div class="eyebrow" style="color:var(--tan)">Por el momento</div>
+        <h2>Vendemos huevos de codorniz</h2>
+        <p class="sub">Consultá precio, disponibilidad y lo que necesites.</p>
+        <div class="facts"><span>Maple de 12 huevos</span><span>Tarjeta coleccionable en cada maple</span><span>Juntá 8 y ganá una docena</span></div>
+      </div>
+      <a class="btn btn-wpp wpp" href="#" target="_blank" rel="noopener" style="font-size:17px;padding:18px 28px"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-wpp"/></svg>Consultas <small>092 427 516</small></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="rule"></div>
+    <img src="media/logo.png" alt="Buenzer">
+    <p class="k">HUEVOS DE CODORNIZ · UNA DOCENA</p>
+    <p class="ig">Seguinos en Instagram <a href="https://www.instagram.com/buen_zer/" target="_blank" rel="noopener">@buen_zer</a></p>
+  </div>
+</footer>
+
+<a class="float wpp" href="#" target="_blank" rel="noopener" aria-label="Consultas por WhatsApp al 092 427 516"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#ico-wpp"/></svg></a>
+
+<script>
+(function(){
+  var WPP = "https://wa.me/59892427516?text=" + encodeURIComponent("¡Hola Buenzer! Quiero consultar por los huevos de codorniz.");
+  document.querySelectorAll(".wpp").forEach(function(a){ a.href = WPP; });
+
+  function star(x,y,r,c){ return '<path d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'z" fill="'+c+'"/>'; }
+  function rays(){ var s='<g stroke="#F2BE45" stroke-width="3.2" stroke-linecap="round">'; for(var i=0;i<14;i++){ var a=i/14*Math.PI*2, c=Math.cos(a), si=Math.sin(a); s+='<line x1="'+(60+c*47).toFixed(1)+'" y1="'+(64+si*47).toFixed(1)+'" x2="'+(60+c*56).toFixed(1)+'" y2="'+(64+si*56).toFixed(1)+'"/>'; } return s+'<circle cx="60" cy="64" r="42" fill="#FCE7A6" stroke="none"/></g>'; }
+  function pearls(){ var s='', xs=[46,50,54,58,62,66,70,74]; xs.forEach(function(x){ var t=(x-60)/14, y=74+6*(1-t*t); s+='<circle cx="'+x+'" cy="'+y.toFixed(2)+'" r="2.1" fill="#fff" stroke="#CDBBA6" stroke-width=".8"/>'; }); return s; }
+
+  var Q = [
+    {n:"Doña Pintita", t:"Las manchas son mi sello.", bg:"#F7DCE1", ring:"#E9AFBC",
+      pre:"", post: pearls()+'<g transform="translate(75 35) rotate(18)"><path d="M0 0l-10-6.5v13zM0 0l10-6.5v13z" fill="#EA8CA0" stroke="#B85A70" stroke-width="1.3" stroke-linejoin="round"/><circle r="2.8" fill="#D46A82"/></g>'},
+    {n:"Capitán Huevito", t:"¡Rumbo al desayuno!", bg:"#D9E9F4", ring:"#A9C6DC",
+      pre:"", post:'<path d="M45 35c0-12 6.5-20 15-20s15 8 15 20z" fill="#fff" stroke="#3E5A7A" stroke-width="1.6"/><path d="M45.6 29.5h28.8v4.5H45.6z" fill="#3E5A7A"/><ellipse cx="60" cy="35.5" rx="18" ry="4.4" fill="#fff" stroke="#3E5A7A" stroke-width="1.6"/><circle cx="60" cy="22" r="2.2" fill="#3E5A7A"/>'},
+    {n:"Pipo el Madrugador", t:"Yo ya estoy despierto, ¿y vos?", bg:"#FDF1C9", ring:"#EFCF72",
+      pre: rays(), post:''},
+    {n:"Luna", t:"Cinco minutitos más.", bg:"#DEDFF5", ring:"#B3B6E2", closed:true,
+      pre:'<path d="M27 13a11 11 0 1 0 9 17 9 9 0 1 1-9-17z" fill="#F4D774"/>'+star(100,86,4,"#fff")+star(18,70,3,"#fff"),
+      post:'<path d="M42 39c2-13 13-20 26-19 9 1 16 7 19 16-4-3-9-4-12-3 3 2 4 4 4 6z" fill="#8EA7D6" stroke="#4D6299" stroke-width="1.5" stroke-linejoin="round"/><path d="M40.5 38.5q19.5-8 39 0v4.5q-19.5-8-39 0z" fill="#fff" stroke="#4D6299" stroke-width="1.2"/><circle cx="88" cy="37" r="4.2" fill="#fff" stroke="#4D6299" stroke-width="1.2"/><text x="94" y="25" font-family="Archivo,Arial" font-weight="800" font-size="10" fill="#6B7FB5">z</text><text x="101" y="17" font-family="Archivo,Arial" font-weight="800" font-size="7" fill="#6B7FB5">z</text>'},
+    {n:"Don Cascarón", t:"Hay que romper el cascarón para crecer.", bg:"#E0EDD6", ring:"#B3CDA0",
+      pre:"", post:'<path d="M41 41c0-6 1-9.5 2.5-12l4.5-5 4 5.5 4-7.5 4 6.5 4-6.5 4 7.5 4-5.5 4.5 5c1.5 2.5 2.5 6 2.5 12-9-5.5-29-5.5-38 0z" fill="#FFFDF7" stroke="#A88B6A" stroke-width="1.5" stroke-linejoin="round"/><g fill="#fff" fill-opacity=".25" stroke="#5E3B22" stroke-width="1.8"><circle cx="49" cy="59" r="7"/><circle cx="71" cy="59" r="7"/></g><path d="M56 58q4-3 8 0" stroke="#5E3B22" stroke-width="1.8" fill="none"/>'},
+    {n:"Chispa", t:"Más energía en cada bocado.", bg:"#F9DDCC", ring:"#EDB096",
+      pre:'<g stroke="#EDA88A" stroke-width="3" stroke-linecap="round"><path d="M6 55h16M3 66h18M8 77h14"/></g>',
+      post:'<path d="M33.5 48q26.5-11 53 0l-.5 5.5q-26-10.5-52 0z" fill="#D9473C"/><path d="M85 48.5l13-6-2.5 6.5 4.5 4.5-14-1.5z" fill="#D9473C" stroke="#A8302A" stroke-width=".8" stroke-linejoin="round"/>'},
+    {n:"Tita la Cocinera", t:"Tengo una receta para vos.", bg:"#EEE3D3", ring:"#D3BFA2",
+      pre:"", post:'<path d="M46 37V27c-6.5 0-8.5-10 0-12.5 2-8 12-8.5 14-2 3-7 13.5-5 14.5 2 8 1 6.5 12.5 0 12.5v10z" fill="#fff" stroke="#B9A58C" stroke-width="1.5" stroke-linejoin="round"/><path d="M46 32h28" stroke="#D8CCBA" stroke-width="1.5"/><path d="M95 74l-4 24" stroke="#8A9099" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="96" cy="67" rx="4.6" ry="7" fill="#D3D7DD" stroke="#8A9099" stroke-width="1.3" transform="rotate(10 96 67)"/>'},
+    {n:"Dorado", t:"Soy la joya de la colección.", bg:"#FCEBB0", ring:"#E7BE45", gold:true,
+      vars:"--qb:#E9BC4D;--qw:#D19A2B;--qy:#FFF4D6;--qs:#9A6A12",
+      pre: star(20,34,6,"#fff")+star(100,40,5,"#fff")+star(24,92,4,"#F7D46A")+star(98,96,5,"#F7D46A"),
+      post:'<path d="M46.5 32V20.5l6.5 6.5 7-11 7 11 6.5-6.5V32z" fill="#F4C431" stroke="#B8860B" stroke-width="1.5" stroke-linejoin="round"/><circle cx="60" cy="27.5" r="2" fill="#D9473C"/><circle cx="51.5" cy="29" r="1.4" fill="#5B8FD1"/><circle cx="68.5" cy="29" r="1.4" fill="#5B8FD1"/>'}
+  ];
+
+  function quailSVG(q){
+    return '<svg viewBox="0 0 120 120" role="img" aria-label="'+q.n+'" style="'+(q.vars||"")+'">'+q.pre+
+      '<use href="#quail" width="120" height="120"/><use href="#'+(q.closed?'eyes-closed':'eyes')+'" width="120" height="120"/>'+q.post+'</svg>';
+  }
+  function cardHTML(q,i,withBack){
+    var front = '<div class="face front"><div class="av" style="--bg:'+q.bg+';--ring:'+q.ring+'">'+quailSVG(q)+'</div>'+
+      '<span class="badge" style="top:calc(10px + 74% * .5 + 10%)">'+(i+1)+'/8</span>'+
+      '<p class="name">'+q.n+'</p><p class="tag">'+q.t+'</p>'+
+      '<div class="foot"><img src="media/logo.png" alt=""><div>HUEVOS DE CODORNIZ<span>UNA DOCENA</span></div></div></div>';
+    var back = withBack ? '<div class="face back"><img src="media/logo.png" alt="Buenzer"><div class="egg"><em>Seguinos</em><strong>@buen_zer</strong></div><p>Tarjeta '+(i+1)+' de 8</p></div>' : '';
+    return '<div class="card'+(q.gold?' gold':'')+'">'+(q.gold?'<span class="ribbon">¡La más rara!</span>':'')+front+back+'</div>';
+  }
+
+  // Grid
+  var grid = document.getElementById("grid");
+  grid.innerHTML = Q.map(function(q,i){
+    return '<button class="flip" type="button" aria-pressed="false" aria-label="'+q.n+', tarjeta '+(i+1)+' de 8. Tocá para darla vuelta">'+cardHTML(q,i,true)+'</button>';
+  }).join("");
+  grid.querySelectorAll(".flip").forEach(function(b){
+    b.addEventListener("click",function(){ var on=b.classList.toggle("on"); b.setAttribute("aria-pressed", on); });
+  });
+
+  // Hero fan
+  var fan = document.getElementById("fan");
+  fan.innerHTML = [[0,"c1"],[3,"c2"],[7,"c3"]].map(function(p){
+    return cardHTML(Q[p[0]],p[0],false).replace('class="card','class="card '+p[1]);
+  }).join("");
+
+  // Badge position fix: place at lower-right of avatar
+  function placeBadges(root){
+    root.querySelectorAll(".face.front").forEach(function(f){
+      var av=f.querySelector(".av"), b=f.querySelector(".badge"); if(!av||!b) return;
+      b.style.top=(av.offsetTop+av.offsetHeight*0.80 - b.offsetHeight/2)+"px";
+      b.style.left=(av.offsetLeft+av.offsetWidth*0.86 - b.offsetWidth/2)+"px"; b.style.right="auto";
+    });
+  }
+  function placeAll(){ placeBadges(document); }
+  placeAll(); window.addEventListener("resize",placeAll); window.addEventListener("load",placeAll);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
+
+  // Draw game
+  var slot=document.getElementById("slot"), res=document.getElementById("result"), btn=document.getElementById("drawBtn");
+  slot.innerHTML = cardHTML(Q[2],2,false); placeBadges(slot);
+  var weights=[13,13,13,13,13,13,13,9];
+  btn.addEventListener("click",function(){
+    var r=Math.random()*100, i=0; while(r>weights[i]){ r-=weights[i]; i++; }
+    slot.classList.remove("spin"); void slot.offsetWidth; slot.classList.add("spin");
+    res.textContent=""; res.classList.remove("win");
+    setTimeout(function(){
+      slot.innerHTML = cardHTML(Q[i],i,false); placeBadges(slot);
+      if(Q[i].gold){ res.textContent="¡Te salió Dorado, la más rara de todas!"; res.classList.add("win"); }
+      else { res.textContent="Te tocó "+Q[i].n+" ("+(i+1)+"/8)."; }
+    },450);
+  });
+
+  // Play videos only while visible
+  var vids=[].slice.call(document.querySelectorAll("video[data-auto]"));
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ var p=v.play(); if(p&&p.catch)p.catch(function(){}); } else v.pause(); }); },{threshold:.25});
+    vids.forEach(function(v){ io.observe(v); });
+  } else vids.forEach(function(v){ v.autoplay=true; v.play(); });
+})();
+</script>
+
+</body>
+</html>
